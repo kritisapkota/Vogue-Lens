@@ -145,7 +145,11 @@ Pinterest is outbound-only: a look can open a Pinterest search in a new tab. Vog
 - `PUT /api/profile/preferences`
 
 ### Phase 1 visual catalogue
-- `GET /api/visual-assets/search?q=summer%20dress&page=1`
+- `GET /api/visual-assets?category=Tops&assetType=CURATED_ILLUSTRATION&page=0&size=24` (List registered visual assets with filters)
+- `GET /api/visual-assets/illustrations?category=Bottoms` (Curated vector garment illustrations)
+- `GET /api/visual-assets/categories` (Garment category and subcategory taxonomy)
+- `GET /api/visual-assets/{id}` (Single visual asset metadata)
+- `GET /api/visual-assets/search?q=summer%20dress&page=1` (Openverse proxy with caching and attribution)
 
 ### Wardrobe and outfits
 - `GET`, `POST /api/wardrobe`

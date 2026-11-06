@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" fill="none" stroke="#242220" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="200" height="240" rx="12" fill="#FAF8F5" stroke="none"/>
+  <!-- Folded Silk Patterned Scarf -->
+  <path d="M60 84 Q100 68 140 84 L148 152 Q100 186 52 152 Z" fill="#EADCCB" stroke-width="2.5"/>
+  <!-- Fold drape -->
+  <path d="M72 96 Q100 84 128 96 L124 142 Q100 162 76 142 Z" fill="#DCB894" stroke="#242220" stroke-width="1.8"/>
+  <!-- Geometric border print accent -->
+  <path d="M66 90 Q100 76 134 90" stroke="#7A4C32" stroke-width="1.5"/>
+  <!-- Fringed ends -->
+  <line x1="90" y1="172" x2="90" y2="182" stroke="#242220" stroke-width="1.5"/>
+  <line x1="100" y1="174" x2="100" y2="184" stroke-width="1.5"/>
+  <line x1="110" y1="172" x2="110" y2="182" stroke-width="1.5"/>
+</svg>

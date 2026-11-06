@@ -15,6 +15,7 @@
   <a class="brand" href="#home">VOGUE <span>LENS</span></a>
   <nav>
     <a href="#discover">Discover</a>
+    <a href="#visual-catalogue">Visual Catalogue</a>
     <a href="#wardrobe">Wardrobe</a>
     <a href="#outfit-studio">Outfits</a>
     <a href="#moodboards">Moodboards</a>
@@ -71,11 +72,71 @@
     </div>
   </section>
 
-  <section class="section" id="visual-catalogue">
-    <div class="section-heading"><div><p class="eyebrow">OPENLY LICENSED IMAGES</p><h2>Visual Catalogue</h2></div><p>Search Openverse. Check each image’s source and licence before reuse.</p></div>
-    <form id="visualSearchForm" class="filters"><input id="visualSearchInput" type="search" minlength="2" maxlength="100" placeholder="Search fashion images..." required /><button class="primary-btn compact">Search images</button></form>
-    <label class="meta"><input id="aiImageConsent" type="checkbox"> When I choose image analysis, send that image URL to OpenAI. API usage may incur charges.</label>
-    <div id="visualSearchStatus" class="meta" aria-live="polite"></div><div id="visualAssetGrid" class="look-grid"></div>
+  <section class="section visual-catalogue-section" id="visual-catalogue">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">CENTRAL ASSET REGISTRY · LAYER 1 & 2</p>
+        <h2>Visual Catalogue</h2>
+      </div>
+      <p>Explore curated garment illustrations for your digital wardrobe, or discover real-world fashion references from Openverse with complete attribution.</p>
+    </div>
+
+    <!-- Mode Selector Tabs -->
+    <div class="catalogue-mode-tabs">
+      <button id="catTabIllustrations" class="cat-tab active" data-mode="illustrations">
+        <span class="tab-badge">27 Assets</span> Curated Garment Illustrations
+      </button>
+      <button id="catTabOpenverse" class="cat-tab" data-mode="openverse">
+        <span class="tab-badge">Live API</span> Openverse Fashion References
+      </button>
+    </div>
+
+    <!-- Category & Subcategory Filter Bar -->
+    <div class="catalogue-controls">
+      <div class="category-pills" id="catalogueCategoryPills">
+        <button class="cat-pill active" data-cat="">All Categories</button>
+        <button class="cat-pill" data-cat="Tops">Tops</button>
+        <button class="cat-pill" data-cat="Bottoms">Bottoms</button>
+        <button class="cat-pill" data-cat="Dresses">Dresses</button>
+        <button class="cat-pill" data-cat="Outerwear">Outerwear</button>
+        <button class="cat-pill" data-cat="Footwear">Footwear</button>
+        <button class="cat-pill" data-cat="Accessories">Accessories</button>
+      </div>
+
+      <div class="catalogue-search-row">
+        <div class="search-input-wrap">
+          <input id="visualSearchInput" type="search" placeholder="Search illustrations or fashion references (e.g. blazer, straight jeans, sneakers)..." />
+          <button id="visualSearchClearBtn" class="search-clear-btn hidden" title="Clear search">✕</button>
+        </div>
+        <select id="catalogueSubcategoryFilter" class="catalogue-select">
+          <option value="">All Subcategories</option>
+        </select>
+        <button id="visualSearchSubmitBtn" class="primary-btn compact">Search</button>
+      </div>
+    </div>
+
+    <!-- Notice banner -->
+    <div class="catalogue-notice">
+      <span class="notice-icon">ⓘ</span>
+      <p id="catalogueNoticeText">
+        Displaying <strong>Curated Garment Illustrations</strong> created exclusively for Vogue Lens (CC0 Public Domain). Use these vector representations for digital wardrobe building.
+      </p>
+    </div>
+
+    <label class="meta" style="margin-bottom: 16px; display: inline-flex; align-items: center; gap: 8px;">
+      <input id="aiImageConsent" type="checkbox"> When I choose image analysis, send that image URL to OpenAI. API usage may incur charges.
+    </label>
+
+    <!-- Grid Area -->
+    <div id="visualCatalogueStatus" class="meta" aria-live="polite"></div>
+    <div id="visualAssetGrid" class="look-grid visual-asset-grid"></div>
+
+    <!-- Pagination Controls -->
+    <div class="feed-controls catalogue-pagination" id="cataloguePagination">
+      <button id="catPrevPageBtn" class="ghost-btn compact" disabled>← Previous</button>
+      <span id="catPageIndicator" class="meta">Page 1</span>
+      <button id="catNextPageBtn" class="ghost-btn compact">Next →</button>
+    </div>
   </section>
 
   <section class="section" id="wardrobe">
@@ -144,6 +205,7 @@
 <footer><div class="brand">VOGUE <span>LENS</span></div><p>Fashion discovery powered by data. Pinterest links open Pinterest only; no Pinterest content is imported or stored.</p></footer>
 
 <div id="lookModal" class="modal hidden"><div class="modal-panel look-modal-panel"><button class="modal-close" data-close="lookModal">×</button><div id="lookModalContent"></div></div></div>
+<div id="visualAssetModal" class="modal hidden"><div class="modal-panel asset-modal-panel"><button class="modal-close" data-close="visualAssetModal">×</button><div id="visualAssetModalContent"></div></div></div>
 <div id="authModal" class="modal hidden"><div class="modal-panel auth-panel"><button class="modal-close" data-close="authModal">×</button><p class="eyebrow">VOGUE LENS ACCOUNT</p><h2 id="authTitle">Welcome back</h2><form id="authForm"><input id="displayNameInput" class="hidden" placeholder="Display name" /><input id="emailInput" type="email" placeholder="Email" required /><input id="passwordInput" type="password" placeholder="Password (8+ characters)" required /><button class="primary-btn full" type="submit">Continue</button></form><button id="authModeToggle" class="text-btn auth-toggle">New here? Create an account</button><p id="authError" class="error-text"></p></div></div>
 <div id="collectionModal" class="modal hidden"><div class="modal-panel auth-panel"><button class="modal-close" data-close="collectionModal">×</button><p class="eyebrow">NEW COLLECTION</p><h2>Create a collection</h2><form id="collectionForm"><input id="collectionName" placeholder="e.g. College, Vacation, Date Night" required /><textarea id="collectionDescription" placeholder="Optional description"></textarea><button class="primary-btn full" type="submit">Create</button></form></div></div>
 

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" fill="none" stroke="#242220" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="200" height="240" rx="12" fill="#FAF8F5" stroke="none"/>
+  <!-- Low-Top Minimalist White Leather Sneakers -->
+  <path d="M32 152 Q32 118 70 120 L108 126 L144 140 Q168 152 168 166 L168 174 L32 174 Z" fill="#FFFFFF" stroke-width="2.5"/>
+  <!-- Flat rubber sole -->
+  <path d="M30 174 L170 174 L170 188 Q170 192 166 192 L34 192 Q30 192 30 188 Z" fill="#EAE5DE" stroke-width="2.2"/>
+  <!-- Sole tread detail -->
+  <line x1="32" y1="184" x2="168" y2="184" stroke="#D3C9BD" stroke-width="1.5"/>
+  <!-- Ankle collar opening & padded tongue -->
+  <path d="M52 120 Q68 110 88 124" stroke-width="2"/>
+  <!-- Eyelets & Laces -->
+  <line x1="90" y1="128" x2="108" y2="134" stroke="#242220" stroke-width="2"/>
+  <line x1="94" y1="136" x2="114" y2="142" stroke="#242220" stroke-width="2"/>
+  <line x1="100" y1="144" x2="120" y2="150" stroke="#242220" stroke-width="2"/>
+  <!-- Clean stitch line on toe box -->
+  <path d="M136 142 Q150 156 166 166" stroke="#D3C9BD" stroke-width="1.8"/>
+</svg>

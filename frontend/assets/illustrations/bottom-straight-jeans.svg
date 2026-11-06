@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" fill="none" stroke="#242220" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="200" height="240" rx="12" fill="#FAF8F5" stroke="none"/>
+  <!-- Straight-Leg Classic Denim Jeans -->
+  <!-- Legs -->
+  <path d="M62 48 L138 48 L142 86 L136 216 L106 216 L100 102 L94 216 L64 216 L58 86 Z" fill="#58748C" stroke-width="2.5"/>
+  <!-- Waistband -->
+  <path d="M62 48 L138 48 L138 60 L62 60 Z" fill="#4B6377" stroke-width="2"/>
+  <!-- Button & Fly -->
+  <circle cx="100" cy="54" r="2.5" fill="#CBB696" stroke="none"/>
+  <path d="M100 60 L100 86 Q92 86 92 78" stroke="#3A4E5E" stroke-width="2"/>
+  <!-- Curved 5-pocket denim pockets -->
+  <path d="M68 60 Q80 62 82 74" stroke="#CBB696" stroke-width="1.8"/>
+  <path d="M132 60 Q120 62 118 74" stroke="#CBB696" stroke-width="1.8"/>
+  <path d="M120 64 L126 64 L126 70" stroke="#CBB696" stroke-width="1.5"/>
+  <!-- Whiskering / Crease accents -->
+  <path d="M78 120 L82 196" stroke="#4A6174" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M122 120 L118 196" stroke="#4A6174" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <!-- Hem Cuffs -->
+  <path d="M64 208 L106 208" stroke="#CBB696" stroke-width="1.5"/>
+  <path d="M94 208 L136 208" stroke="#CBB696" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" fill="none" stroke="#242220" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="200" height="240" rx="12" fill="#FAF8F5" stroke="none"/>
+  <!-- Classic Minimalist Leather Belt -->
+  <!-- Coiled belt strap -->
+  <path d="M60 120 Q60 80 100 80 Q140 80 140 120 Q140 160 100 160 Q70 160 66 136 L86 136 Q88 144 100 144 Q124 144 124 120 Q124 96 100 96 Q76 96 76 120 Z" fill="#523B2A" stroke-width="2.2"/>
+  <!-- Metal polished buckle -->
+  <rect x="42" y="106" width="28" height="28" rx="4" fill="#E8D5B5" stroke="#242220" stroke-width="2.2"/>
+  <line x1="42" y1="120" x2="62" y2="120" stroke="#242220" stroke-width="2.5"/>
+  <!-- Prick holes -->
+  <circle cx="114" cy="96" r="1.5" fill="#242220"/>
+  <circle cx="122" cy="100" r="1.5" fill="#242220"/>
+  <circle cx="124" cy="110" r="1.5" fill="#242220"/>
+</svg>

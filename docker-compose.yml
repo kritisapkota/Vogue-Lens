@@ -17,6 +17,7 @@ services:
       - ./database/003_catalog_upgrade.sql:/docker-entrypoint-initdb.d/003_catalog_upgrade.sql:ro
       - ./database/004_visual_assets.sql:/docker-entrypoint-initdb.d/004_visual_assets.sql:ro
       - ./database/005_studio_features.sql:/docker-entrypoint-initdb.d/005_studio_features.sql:ro
+      - ./database/006_visual_catalogue_enhancements.sql:/docker-entrypoint-initdb.d/006_visual_catalogue_enhancements.sql:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
       interval: 10s
@@ -99,7 +100,8 @@ services:
       - ./database/003_catalog_upgrade.sql:/migrations/003_catalog_upgrade.sql:ro
       - ./database/004_visual_assets.sql:/migrations/004_visual_assets.sql:ro
       - ./database/005_studio_features.sql:/migrations/005_studio_features.sql:ro
-    command: ["sh", "-c", "mysql -hmysql -uroot \"$$MYSQL_DATABASE\" < /migrations/003_catalog_upgrade.sql && mysql -hmysql -uroot \"$$MYSQL_DATABASE\" < /migrations/004_visual_assets.sql && mysql -hmysql -uroot \"$$MYSQL_DATABASE\" < /migrations/005_studio_features.sql"]
+      - ./database/006_visual_catalogue_enhancements.sql:/migrations/006_visual_catalogue_enhancements.sql:ro
+    command: ["sh", "-c", "mysql -hmysql -uroot \"$$MYSQL_DATABASE\" < /migrations/003_catalog_upgrade.sql && mysql -hmysql -uroot \"$$MYSQL_DATABASE\" < /migrations/004_visual_assets.sql && mysql -hmysql -uroot \"$$MYSQL_DATABASE\" < /migrations/005_studio_features.sql && mysql -hmysql -uroot \"$$MYSQL_DATABASE\" < /migrations/006_visual_catalogue_enhancements.sql"]
     depends_on:
       mysql:
         condition: service_healthy

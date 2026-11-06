@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" fill="none" stroke="#242220" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="200" height="240" rx="12" fill="#FAF8F5" stroke="none"/>
+  <!-- Classic Penny Leather Loafers -->
+  <path d="M36 156 Q36 128 68 130 L104 134 L146 144 Q168 152 168 168 L168 174 L36 174 Z" fill="#3B2E24" stroke-width="2.5"/>
+  <!-- Low stacked heel & sole -->
+  <path d="M34 174 L170 174 L170 182 L34 182 Z" fill="#241B14" stroke-width="2"/>
+  <rect x="36" y="182" width="24" height="8" fill="#241B14" stroke-width="2"/>
+  <!-- Loafer tongue and saddle strap -->
+  <path d="M62 130 Q80 122 102 134" stroke-width="2"/>
+  <!-- Penny cutout strap -->
+  <rect x="88" y="132" width="20" height="16" rx="2" fill="#4D3D30" stroke="#FAF8F5" stroke-width="1.5"/>
+  <ellipse cx="98" cy="140" rx="4" ry="2" fill="#241B14" stroke="none"/>
+  <!-- Apron stitch -->
+  <path d="M96 138 Q134 144 148 162" stroke="#241B14" stroke-width="1.8"/>
+</svg>

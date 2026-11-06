@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" fill="none" stroke="#242220" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="200" height="240" rx="12" fill="#FAF8F5" stroke="none"/>
+  <!-- Everyday Wrap / Slip Dress -->
+  <path d="M74 46 L86 46 L78 78 L68 84 L52 100 L44 94 L58 76 L74 46" fill="#F4EAE1" stroke-width="2.2"/>
+  <path d="M126 46 L114 46 L122 78 L132 84 L148 100 L156 94 L142 76 L126 46" fill="#F4EAE1" stroke-width="2.2"/>
+  <!-- Wrap bodice -->
+  <path d="M78 78 L100 114 L122 78 L126 114 L74 114 Z" fill="#F4EAE1" stroke-width="2.2"/>
+  <path d="M78 78 L104 114" stroke-width="2"/>
+  <!-- Skirt flowing downwards -->
+  <path d="M74 114 L126 114 L146 206 L54 206 Z" fill="#F4EAE1" stroke-width="2.5"/>
+  <!-- Tie belt at waist -->
+  <rect x="70" y="110" width="60" height="8" rx="2" fill="#D9C7B6" stroke-width="1.8"/>
+  <path d="M124 116 Q130 134 128 148" stroke="#242220" stroke-width="2"/>
+  <!-- Drape lines -->
+  <path d="M84 130 Q80 166 76 204" stroke="#D9C7B6" stroke-width="1.6" stroke-dasharray="3 3"/>
+  <path d="M116 130 Q120 166 124 204" stroke="#D9C7B6" stroke-width="1.6" stroke-dasharray="3 3"/>
+</svg>

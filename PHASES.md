@@ -4,7 +4,7 @@ This is a Docker-runnable MVP spanning the planned roadmap. It keeps the existin
 
 | Phase | Included workflow |
 |---|---|
-| 1. Visual catalogue | Openverse search through Spring Boot, metadata and attribution links, five-minute bounded in-memory result cache, additive visual asset registry foundation. |
+| 1. Visual catalogue | **COMPLETED (Phase 1)**: 27 Curated SVG garment illustrations, central database asset registry (`visual_assets` with `asset_type` & `representation_type`), Spring Data JPA entity/repository/service/controller, categories taxonomy API, Openverse search proxy with caching & rate-limiting, and interactive dual-mode Visual Catalogue Explorer in the frontend. |
 | 2. Fashion inspiration | Existing look discovery, filters, look saves and collections; Openverse search; outbound Pinterest search links; personal moodboards. |
 | 3. Digital wardrobe | Authenticated per-user clothing records with category, color, season, notes and optional HTTPS image reference. |
 | 4. Outfit studio | Save combinations of wardrobe item IDs; list and delete outfits. |
