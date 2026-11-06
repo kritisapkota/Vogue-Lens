@@ -1,16 +1,11 @@
-# Compiled class file
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+
+# Build Artifacts
+target/
 *.class
-
-# Log file
-*.log
-
-# BlueJ files
-*.ctxt
-
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
-
-# Package Files #
 *.jar
 *.war
 *.nar
@@ -19,6 +14,26 @@
 *.tar.gz
 *.rar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+# Logs
+*.log
 hs_err_pid*
 replay_pid*
+
+# IDE & Editor files
+.idea/
+.vscode/
+.mtj.tmp/
+*.ctxt
+
+# Python & Node
+__pycache__/
+*.pyc
+node_modules/
+
+# Project Data & Scratch
+research-data/
+analytics/output/*.csv
+
+# OS metadata
+.DS_Store
+Thumbs.db

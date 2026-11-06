@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vogue Lens — Discover Your Style</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="catalog.css" />
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home">VOGUE <span>LENS</span></a>
+  <nav>
+    <a href="#discover">Discover</a>
+    <a href="#wardrobe">Wardrobe</a>
+    <a href="#outfit-studio">Outfits</a>
+    <a href="#moodboards">Moodboards</a>
+    <a href="#lookbook">LookBook</a>
+    <a href="#trends">Trends</a>
+    <a href="#profile">Profile</a>
+  </nav>
+  <button id="authBtn" class="ghost-btn">Login</button>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">FASHION DISCOVERY + TREND INTELLIGENCE</p>
+      <h1>Find the look that feels like <em>you.</em></h1>
+      <p class="hero-text">Discover outfit inspiration by style, occasion, season, color and category. Save your favorites and build collections for every version of your life.</p>
+      <a href="#discover" class="primary-btn">Explore Looks</a>
+    </div>
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=85" alt="Fashion editorial look" />
+      <div class="hero-card-caption"><span>EDITOR'S LENS</span><strong>City Layers</strong></div>
+    </div>
+  </section>
+
+  <section class="section" id="featured">
+    <div class="section-heading"><div><p class="eyebrow">CURATED NOW</p><h2>Featured Looks</h2></div></div>
+    <div id="featuredGrid" class="look-grid"></div>
+  </section>
+
+  <section class="category-strip">
+    <button data-category="Tops">Tops</button><button data-category="Bottoms">Bottoms</button>
+    <button data-category="Dresses">Dresses</button><button data-category="Outerwear">Outerwear</button>
+    <button data-category="Footwear">Footwear</button><button data-category="Accessories">Accessories</button>
+  </section>
+
+  <section class="section discover" id="discover">
+    <div class="section-heading">
+      <div><p class="eyebrow">SEARCH YOUR MOOD</p><h2>Discover</h2></div>
+      <p>Filter the edit to match where you're going and how you want to feel.</p>
+    </div>
+    <div class="filters">
+      <input id="searchInput" type="search" placeholder="Search looks, tags, ideas..." />
+      <select id="categoryFilter"><option value="">All categories</option><option>Tops</option><option>Bottoms</option><option>Dresses</option><option>Outerwear</option><option>Footwear</option><option>Accessories</option></select>
+      <select id="styleFilter"><option value="">All styles</option><option>Casual</option><option>Formal</option><option>Streetwear</option><option>Vintage</option><option>Minimal</option><option>Preppy</option><option>Bohemian</option></select>
+      <select id="colorFilter"><option value="">All colors</option><option>Black</option><option>White</option><option>Blue</option><option>Beige</option><option>Red</option><option>Green</option><option>Brown</option><option>Grey</option></select>
+      <select id="occasionFilter"><option value="">All occasions</option><option>College</option><option>Casual</option><option>Work</option><option>Formal</option><option>Vacation</option><option>Date Night</option></select>
+      <select id="seasonFilter"><option value="">All seasons</option><option>Spring</option><option>Summer</option><option>Autumn</option><option>Winter</option><option>All Season</option></select>
+      <button id="filterBtn" class="primary-btn compact">Apply</button>
+    </div>
+    <div id="discoverGrid" class="look-grid"></div>
+    <div class="feed-controls">
+      <p id="discoverStatus" class="meta" aria-live="polite"></p>
+      <button id="loadMoreBtn" class="ghost-btn hidden">Load more looks</button>
+    </div>
+  </section>
+
+  <section class="section" id="visual-catalogue">
+    <div class="section-heading"><div><p class="eyebrow">OPENLY LICENSED IMAGES</p><h2>Visual Catalogue</h2></div><p>Search Openverse. Check each image’s source and licence before reuse.</p></div>
+    <form id="visualSearchForm" class="filters"><input id="visualSearchInput" type="search" minlength="2" maxlength="100" placeholder="Search fashion images..." required /><button class="primary-btn compact">Search images</button></form>
+    <label class="meta"><input id="aiImageConsent" type="checkbox"> When I choose image analysis, send that image URL to OpenAI. API usage may incur charges.</label>
+    <div id="visualSearchStatus" class="meta" aria-live="polite"></div><div id="visualAssetGrid" class="look-grid"></div>
+  </section>
+
+  <section class="section" id="wardrobe">
+    <div class="section-heading"><div><p class="eyebrow">YOUR CLOSET, DIGITIZED</p><h2>My Wardrobe</h2></div><p>Add and organize items you own. No photo upload required; image links are optional.</p></div>
+    <form id="wardrobeForm" class="filters"><input id="wardrobeName" placeholder="Item name" maxlength="160" required><select id="wardrobeCategory"><option>Tops</option><option>Bottoms</option><option>Dresses</option><option>Outerwear</option><option>Footwear</option><option>Accessories</option></select><input id="wardrobeColor" placeholder="Color"><select id="wardrobeSeason"><option value="">Any season</option><option>Spring</option><option>Summer</option><option>Autumn</option><option>Winter</option></select><button class="primary-btn compact">Add item</button></form>
+    <div id="wardrobeStatus" class="meta" aria-live="polite"></div><div id="wardrobeGrid" class="look-grid"></div>
+  </section>
+
+  <section class="section" id="outfit-studio">
+    <div class="section-heading"><div><p class="eyebrow">MIX AND MATCH</p><h2>Outfit Studio</h2></div><p>Save combinations from your wardrobe. Enter wardrobe item IDs separated by commas.</p></div>
+    <form id="outfitForm" class="filters"><input id="outfitName" placeholder="Outfit name" required><input id="outfitOccasion" placeholder="Occasion"><input id="outfitItemIds" placeholder="Item IDs, e.g. 2, 5"><button class="primary-btn compact">Save outfit</button></form>
+    <div id="outfitStatus" class="meta" aria-live="polite"></div><div id="outfitGrid" class="look-grid"></div>
+  </section>
+
+  <section class="section" id="moodboards">
+    <div class="section-heading"><div><p class="eyebrow">COLLECT YOUR INSPIRATION</p><h2>Moodboards</h2></div><p>Create boards and save openly licensed references from Visual Catalogue.</p></div>
+    <form id="moodboardForm" class="filters"><input id="moodboardName" placeholder="Moodboard name" required><input id="moodboardDescription" placeholder="Description"><button class="primary-btn compact">Create board</button></form>
+    <label class="meta" for="moodboardPicker">Save search results to</label> <select id="moodboardPicker"><option value="">Choose a moodboard</option></select>
+    <div id="moodboardStatus" class="meta" aria-live="polite"></div><div id="moodboardGrid" class="look-grid"></div>
+  </section>
+
+  <section class="section" id="personal-style">
+    <div class="section-heading"><div><p class="eyebrow">MADE FOR YOUR TASTE</p><h2>For You</h2></div><p>Recommendations use your saved style preferences and the existing look catalogue.</p></div>
+    <div id="recommendationGrid" class="look-grid"></div>
+    <form id="preferencesForm" class="filters"><input id="preferredStyles" placeholder="Preferred styles, comma-separated (e.g. Casual, Minimal)"><button class="primary-btn compact">Save style preferences</button></form><p id="preferencesStatus" class="meta" aria-live="polite"></p>
+  </section>
+
+  <section class="section" id="stylist">
+    <div class="section-heading"><div><p class="eyebrow">STYLE IDEAS</p><h2>Stylist</h2></div><p>Get outfit guidance from your occasion, season and color. Add a backend OpenAI key for AI responses and image analysis.</p></div>
+    <form id="stylistForm" class="filters"><input id="stylistOccasion" placeholder="Occasion"><select id="stylistSeason"><option>Spring</option><option>Summer</option><option>Autumn</option><option>Winter</option></select><input id="stylistColor" placeholder="Color you like"><button class="primary-btn compact">Get a styling idea</button></form>
+    <p id="stylistAdvice" class="meta" aria-live="polite"></p>
+  </section>
+
+  <section class="section dark" id="lookbook">
+    <div class="section-heading light"><div><p class="eyebrow">THE LOOKBOOK</p><h2>Editor's Picks</h2></div><p>A rotating edit of standout silhouettes, colors and styling combinations.</p></div>
+    <div id="lookbookGrid" class="look-grid"></div>
+  </section>
+
+  <section class="section" id="trends">
+    <div class="section-heading"><div><p class="eyebrow">DATA MEETS STYLE</p><h2>Trend Analytics</h2></div><p>Live signals from discovery and save behavior across Vogue Lens.</p></div>
+    <div class="analytics-grid">
+      <article class="analytics-card"><h3>Popular Styles</h3><div id="styleChart"></div></article>
+      <article class="analytics-card"><h3>Popular Colors</h3><div id="colorChart"></div></article>
+      <article class="analytics-card"><h3>Popular Categories</h3><div id="categoryChart"></div></article>
+      <article class="analytics-card"><h3>Seasonal Trend Score</h3><div id="seasonChart"></div></article>
+    </div>
+    <div class="powerbi-card">
+      <div><p class="eyebrow">ADVANCED BI</p><h3>Power BI Fashion Intelligence</h3><p>Connect your published authenticated Power BI report using <code>POWER_BI_EMBED_URL</code>.</p></div>
+      <iframe id="powerBiFrame" title="Power BI dashboard"></iframe>
+    </div>
+  </section>
+
+  <section class="section profile-section" id="profile">
+    <div class="section-heading"><div><p class="eyebrow">YOUR STYLE SPACE</p><h2>Profile & Collections</h2></div></div>
+    <div id="signedOutProfile" class="empty-state"><h3>Build your personal fashion library.</h3><p>Register or log in to save looks and organize collections.</p><button class="primary-btn" id="profileLoginBtn">Login / Register</button></div>
+    <div id="signedInProfile" class="hidden">
+      <div class="profile-bar"><div><span class="eyebrow">SIGNED IN AS</span><h3 id="profileName"></h3></div><button class="ghost-btn" id="logoutBtn">Logout</button></div>
+      <div class="profile-columns">
+        <div><div class="mini-heading"><h3>Saved Looks</h3></div><div id="savedGrid" class="look-grid small"></div></div>
+        <div><div class="mini-heading"><h3>Collections</h3><button id="newCollectionBtn" class="text-btn">+ New collection</button></div><div id="collectionsList" class="collections-list"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="brand">VOGUE <span>LENS</span></div><p>Fashion discovery powered by data. Pinterest links open Pinterest only; no Pinterest content is imported or stored.</p></footer>
+
+<div id="lookModal" class="modal hidden"><div class="modal-panel look-modal-panel"><button class="modal-close" data-close="lookModal">×</button><div id="lookModalContent"></div></div></div>
+<div id="authModal" class="modal hidden"><div class="modal-panel auth-panel"><button class="modal-close" data-close="authModal">×</button><p class="eyebrow">VOGUE LENS ACCOUNT</p><h2 id="authTitle">Welcome back</h2><form id="authForm"><input id="displayNameInput" class="hidden" placeholder="Display name" /><input id="emailInput" type="email" placeholder="Email" required /><input id="passwordInput" type="password" placeholder="Password (8+ characters)" required /><button class="primary-btn full" type="submit">Continue</button></form><button id="authModeToggle" class="text-btn auth-toggle">New here? Create an account</button><p id="authError" class="error-text"></p></div></div>
+<div id="collectionModal" class="modal hidden"><div class="modal-panel auth-panel"><button class="modal-close" data-close="collectionModal">×</button><p class="eyebrow">NEW COLLECTION</p><h2>Create a collection</h2><form id="collectionForm"><input id="collectionName" placeholder="e.g. College, Vacation, Date Night" required /><textarea id="collectionDescription" placeholder="Optional description"></textarea><button class="primary-btn full" type="submit">Create</button></form></div></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

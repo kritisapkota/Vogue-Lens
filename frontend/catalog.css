@@ -1,0 +1,6 @@
+.outbound-link { display: inline-block; margin-top: 10px; color: var(--accent); font-size: 12px; font-weight: 700; }
+.feed-controls { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 28px; }
+.attribution { font-size: 12px; line-height: 1.5; color: var(--muted); }
+.attribution a { color: var(--accent); text-decoration: underline; }
+.attribution { overflow-wrap: anywhere; }
+@media (max-width: 520px) { .feed-controls { align-items: flex-start; flex-direction: column; } }
