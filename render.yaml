@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: vogue-lens
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: DB_NAME
+        value: vogue_lens
+      - key: DB_USERNAME
+        value: vogue_user
+      - key: DB_PASSWORD
+        generateValue: true
+      - key: MYSQL_ROOT_PASSWORD
+        generateValue: true
+      - key: DB_MAX_POOL_SIZE
+        value: "3"
+      - key: UPLOAD_DIR
+        value: /app/uploads

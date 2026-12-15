@@ -1,208 +1,209 @@
 # Vogue Lens
 
-> A personal fashion exploration, digital wardrobe & outfit intelligence platform for wardrobe management, trend analytics, and personalized styling recommendations.
+Vogue Lens is a personal digital wardrobe and fashion curation web application combining a luxury editorial aesthetic with structured wardrobe organization, outfit styling, moodboarding, and wardrobe analytics.
 
-Vogue Lens is a full-stack fashion discovery and trend analytics platform. Users discover outfit inspiration, filter by fashion attributes, open look details, save looks, build personal collections, and explore fashion trend analytics.
+---
 
-## Core flow
+## 1. Problem Statement
 
-**User → Discover → Search/Filter → View Look → Save → Create Collection → Explore Trends**
+Personal wardrobes are often scattered across closets and photo galleries, making it difficult to track owned garments, filter pieces by season or colour, assemble cohesive outfits from existing items, and organize styling inspiration in one dedicated space.
 
-## Stack
+## 2. Project Objectives
 
-- Frontend: HTML5, CSS3, Vanilla JavaScript
-- Backend: Java 17, Spring Boot, Spring Security + JWT, Spring Data JPA
-- Database: MySQL 8.4
-- Analytics: Python, Pandas, SQLAlchemy
-- BI: MySQL Power BI views + optional embedded Power BI report
-- Deployment: Docker + Docker Compose
+- Centralize personal clothing inventory with persistent storage and photo uploads.
+- Enable effortless outfit composition from existing wardrobe pieces.
+- Provide a visual LookBook gallery, Favorites collection, and themed Moodboards.
+- Surface accurate, real-time wardrobe distributions across categories, colours, and seasons.
+- Deliver a responsive, editorial interface built without heavy frontend frameworks.
 
-## Roadmap implementation
+## 3. Key Features
 
-This bundle provides a runnable MVP across the eight planned phases:
+- **Editorial Dashboard**: Asymmetrical fashion photography hero, recently added garments, and quick-access navigation shortcuts.
+- **My Wardrobe (Full CRUD + Image Upload)**: Create, view, edit, and delete clothing items; upload permanent JPEG, PNG, or WebP garment photographs (up to 5 MB) served via `/uploads/**`; filter by category, colour, season, and search by name; toggle favorites.
+- **Outfit Studio**: Compose and update outfits by selecting wardrobe pieces across categories, assigning occasion and season metadata.
+- **LookBook**: Pinterest-inspired visual outfit gallery with multi-piece collages, detail inspection, favorite toggling, and deletion.
+- **Favorites**: Unified view of favorite clothing pieces and favorite outfits synchronized with My Wardrobe and LookBook.
+- **Moodboards**: Create, edit, and delete visual moodboards, and associate both clothing items and saved outfits.
+- **Wardrobe Analytics**: Live summary statistics (`Total Items`, `Categories`, `Favorites`, `Saved Outfits`) and distribution charts by category, colour, and season.
 
-1. **Visual catalogue:** separate additive metadata registry, backend Openverse search, attribution and licence links, short-lived bounded cache.
-2. **Fashion inspiration:** existing look discovery and saving, Openverse image search, moodboards, and outbound Pinterest search links.
-3. **Digital wardrobe:** private per-user clothing list with add/remove, category, color, season, notes, and optional HTTPS image reference.
-4. **Outfit studio:** create and delete outfits from owned wardrobe item IDs.
-5. **Inspiration integration:** save Openverse references and attribution metadata into private moodboards; recreate a catalogue look as an outfit using wardrobe pieces matching its category and season.
-6. **Personalisation:** save style preferences and rank existing looks against those preferences.
-7. **Stylist assistant:** deterministic guidance works without an AI account. Optional OpenAI Responses API support adds generative styling guidance and visual clothing/accessory descriptions for selected Openverse images. It does not analyze personal photo uploads.
-8. **Deployment:** Docker Compose stack, persistent MySQL volume, additive migrations, environment example, and Windows setup instructions.
+## 4. Technology Stack
 
-Existing look discovery, login, collections, saves, trends, licensed catalog import, and analytics remain included. The data migrations add tables only; they do not delete or rewrite existing look rows.
+- **Frontend**: HTML5, CSS3, Vanilla JavaScript (served as Spring Boot static resources)
+- **Backend**: Java 21, Spring Boot 4.2.0 (Spring Web MVC, Spring Data JPA, Jakarta Bean Validation)
+- **Database**: MySQL 8.0
+- **Build Tool**: Maven (`mvnw` wrapper included)
+- **Containerization**: Docker & Docker Compose
 
-### Openverse configuration and usage
+## 5. System Architecture
 
-Set `OPENVERSE_TOKEN` through the hosting provider's secret manager if using a registered API token; anonymous access is supported. Never place the token in frontend configuration. Search results link to the original page and licence. Verify each licence and source terms before reuse. The five-minute, in-memory search cache is limited to 100 query keys and is not a content dataset. Requests are paced and page depth is capped. Do not scrape Openverse. See [Openverse API](https://api.openverse.org/v1/) and [Terms of Service](https://docs.openverse.org/terms_of_service.html).
-
-### Optional AI stylist
-
-Set `OPENAI_API_KEY` only in the backend environment or hosting secret manager. `OPENAI_MODEL` defaults to `gpt-4.1-mini`; change it to a vision-capable model available to your account if needed. The key is never sent to the browser. Without a key, the regular Stylist form uses local rules and image analysis returns a configuration message. The image analysis button requires checking an explicit disclosure; the selected Openverse image URL is sent to OpenAI and API usage may incur charges. The model describes visible clothing and colors; its output can be inaccurate. See [OpenAI's image and vision guide](https://developers.openai.com/api/docs/guides/images-vision?api-mode=responses).
-
-For local testing, add your key to `.env` as `OPENAI_API_KEY=...` and rebuild the backend. Never commit `.env`. Each user can make one AI request every five seconds. Test the build marker at `http://localhost:8080/api/version`; it should return the release `phase-1-to-8-mvp`.
-
-## Quick start on Windows (Command Prompt)
-
-1. Install and open Docker Desktop.
-2. Extract this project.
-3. Open Command Prompt in the project root.
-4. Create `.env` from the example only if you do not already have one. If `.env` exists, keep it and check the required settings without sharing its secrets:
-
-```cmd
-copy .env.example .env
+```text
+Browser (HTML / CSS / Vanilla JS)
+   │
+   ├── Static Assets & Uploaded Media (/index.html, /css, /js, /images, /uploads/**)
+   └── REST API (/api/health, /api/clothing, /api/outfits, /api/moodboards)
+          │
+          ▼
+Spring Boot 4.2.0 Backend (Java 21, Tomcat :8080)
+   ├── Controllers  ──▶ Services  ──▶ JPA Repositories (Hibernate ddl-auto=validate)
+   └── File Storage (/app/uploads ↔ Docker volume vogue_uploads)
+          │
+          ▼
+MySQL 8.0 (vogue_lens schema ↔ Docker volume vogue_mysql_data)
 ```
 
-5. Start the application with `start.cmd`, or run the command below. On first run, `start.cmd` creates `.env` only if missing. The non-destructive migration service upgrades an existing MySQL volume:
+## 6. Project Folder Structure
 
-```cmd
-docker compose up --build -d
+```text
+Vogue Lens/
+├── Dockerfile
+├── docker-entrypoint.sh
+├── .dockerignore
+├── compose.yaml
+├── render.yaml
+├── .env.example
+├── .gitignore
+├── README.md
+├── database/
+│   ├── Dockerfile
+│   └── init.sql
+└── backend/
+    ├── Dockerfile
+    ├── pom.xml
+    ├── mvnw / mvnw.cmd
+    └── src/main/
+        ├── java/com/voguelens/
+        │   ├── VogueLensApplication.java
+        │   ├── config/WebConfig.java
+        │   ├── controller/
+        │   │   ├── HealthController.java
+        │   │   ├── ClothingController.java
+        │   │   ├── OutfitController.java
+        │   │   └── MoodboardController.java
+        │   ├── model/
+        │   │   ├── Clothing.java
+        │   │   ├── Outfit.java
+        │   │   └── Moodboard.java
+        │   ├── repository/
+        │   │   ├── ClothingRepository.java
+        │   │   ├── OutfitRepository.java
+        │   │   └── MoodboardRepository.java
+        │   └── service/
+        │       ├── ClothingService.java
+        │       ├── OutfitService.java
+        │       └── MoodboardService.java
+        └── resources/
+            ├── application.properties
+            └── static/
+                ├── index.html
+                ├── css/style.css
+                ├── js/app.js
+                └── images/
+                    ├── hero/
+                    └── illustrations/
 ```
 
-6. Check status:
+## 7. Database Overview
 
-```cmd
-docker compose ps
-```
+Initialized by [`database/init.sql`](database/init.sql) in the `vogue_lens` MySQL 8.0 database:
 
-7. Open:
+- `clothing`: `id`, `name`, `category`, `color`, `season`, `image_url`, `is_favorite`, `created_at`
+- `outfits`: `id`, `name`, `occasion`, `season`, `is_favorite`, `created_at`
+- `outfit_items`: `(outfit_id, clothing_id)` join table with `ON DELETE CASCADE`
+- `moodboards`: `id`, `name`, `description`, `created_at`
+- `moodboard_clothing`: `(moodboard_id, clothing_id)` join table with `ON DELETE CASCADE`
+- `moodboard_outfits`: `(moodboard_id, outfit_id)` join table with `ON DELETE CASCADE`
 
-- Frontend: http://localhost:3000
-- API: http://localhost:8080/api/looks
-- Build marker: http://localhost:8080/api/version
+## 8. Screenshots
 
-8. Register or log in in the site to use Wardrobe, Outfit Studio, Moodboards, For You, and Stylist. To test the public image search from another Command Prompt:
+> Application UI screenshots can be added to `docs/screenshots/` once captured from a running instance.
 
-```cmd
-curl.exe "http://localhost:8080/api/visual-assets/search?q=summer%20dress"
-```
+## 9. Local Installation & Setup
 
-10. Stop the containers with `stop.cmd` or `docker compose stop`; the database volume stays in place. Run the API tests if Maven is installed:
+### Prerequisites
+- Java 21 JDK
+- MySQL 8.0 running locally (with `database/init.sql` executed)
+- Maven (or the included `backend/mvnw` / `backend/mvnw.cmd`)
 
-```cmd
-cd backend
-mvn test
-cd ..
-```
+### Steps
+1. Copy `.env.example` to `.env` and configure your database credentials.
+2. Initialize the database schema using `database/init.sql`.
+3. Build the Spring Boot application:
+   ```bash
+   cd backend
+   ./mvnw package -DskipTests
+   ```
+   *(On Windows PowerShell: `.\mvnw.cmd package -DskipTests`)*
+4. Run the application with required environment variables (`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `UPLOAD_DIR`):
+   ```bash
+   ./mvnw spring-boot:run
+   ```
+5. Open `http://localhost:8080`.
 
-11. Validate and import your licensed catalog. Replace the illustrative `dataset/catalog.csv` row first; it is not an image dataset.
+## 10. Docker Setup Instructions
 
-```powershell
-docker compose --profile catalog run --rm catalog-validate
-docker compose --profile catalog run --rm catalog-import
-```
+1. Create `.env` from `.env.example`:
+   ```bash
+   cp .env.example .env
+   ```
+2. Build the backend JAR:
+   ```bash
+   cd backend
+   ./mvnw package -DskipTests
+   cd ..
+   ```
+3. Start MySQL and the Spring Boot backend with persistent volumes (`vogue_mysql_data` and `vogue_uploads`):
+   ```bash
+   docker compose up -d --build
+   ```
+4. Verify health and access the app at `http://localhost:8080`.
 
-12. Run analytics when needed:
+## 11. API Overview
 
-```powershell
-docker compose --profile analytics run --rm analytics
-docker compose --profile analytics run --rm catalog-analytics
-```
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/health` | Application health status |
+| `GET` | `/api/clothing` | List clothing (optional `name`, `category`, `color`, `season` query params) |
+| `GET` | `/api/clothing/{id}` | Get clothing item by ID |
+| `POST` | `/api/clothing` | Create clothing item |
+| `PUT` | `/api/clothing/{id}` | Update clothing item (preserves `imageUrl` when omitted) |
+| `DELETE` | `/api/clothing/{id}` | Delete clothing item |
+| `PATCH` | `/api/clothing/{id}/favorite` | Toggle clothing favorite status |
+| `POST` | `/api/clothing/{id}/image` | Upload JPEG/PNG/WebP image (`file` part, max 5 MB) |
+| `GET` | `/api/outfits` | List outfits with clothing items |
+| `GET` | `/api/outfits/{id}` | Get outfit details |
+| `POST` | `/api/outfits` | Create outfit with `clothingIds` |
+| `PUT` | `/api/outfits/{id}` | Update outfit details and `clothingIds` |
+| `DELETE` | `/api/outfits/{id}` | Delete outfit |
+| `PATCH` | `/api/outfits/{id}/favorite` | Toggle outfit favorite status |
+| `GET` | `/api/moodboards` | List moodboards with associated clothing and outfits |
+| `GET` | `/api/moodboards/{id}` | Get moodboard details |
+| `POST` | `/api/moodboards` | Create moodboard (`clothingIds`, `outfitIds`) |
+| `PUT` | `/api/moodboards/{id}` | Update moodboard and associations |
+| `DELETE` | `/api/moodboards/{id}` | Delete moodboard |
 
-## Database safety and migration
+## 12. Render Free Docker Deployment Guide
 
-`database/003_catalog_upgrade.sql`, `004_visual_assets.sql`, and `005_studio_features.sql` are applied by the `migrate` service at startup. The latter migrations create new tables and do not delete or rewrite existing look rows. The app uses the existing persistent `vogue_lens_mysql_data` volume.
+Deploy Vogue Lens at **₹0 ($0/month)** on **Render Free** using the included Blueprint ([`render.yaml`](render.yaml)):
 
-Use `docker compose down` to stop containers while preserving the volume. This project intentionally does not document or run Docker volume deletion commands.
+- **Single-Container Architecture (`vogue-lens`, `plan: free`)**:
+  - Built from the root [`Dockerfile`](Dockerfile) and supervised by [`docker-entrypoint.sh`](docker-entrypoint.sh).
+  - Runs MySQL Community Server 8.0 (`127.0.0.1:3306`) and Spring Boot + static frontend (`0.0.0.0:${PORT:-8080}`) inside one container tuned for Render Free (`512 MB` RAM, `0.1` CPU, peak measured ~345 MiB with `-XX:TieredStopAtLevel=1` and 32 MB InnoDB buffer pool).
+  - Database schema ([`database/init.sql`](database/init.sql)) is pre-initialized at Docker build time without any embedded users or passwords; credentials are created strictly at container startup from Render environment variables.
+  - Local development continues using [`compose.yaml`](compose.yaml), [`backend/Dockerfile`](backend/Dockerfile), and persistent Docker volumes (`vogue_mysql_data`, `vogue_uploads`).
+- **Render Environment Variables**:
+  - `PORT`: `8080`
+  - `DB_NAME`: `vogue_lens`
+  - `DB_USERNAME`: `vogue_user`
+  - `DB_PASSWORD`: auto-generated secret (`generateValue: true`)
+  - `MYSQL_ROOT_PASSWORD`: auto-generated secret (`generateValue: true`)
+  - `DB_MAX_POOL_SIZE`: `3`
+  - `UPLOAD_DIR`: `/app/uploads`
+- **Free-Tier Operational Notes**:
+  - **Cold Starts**: Render Free spins down after 15 minutes of inactivity; waking from sleep takes ~2.5–3 minutes on `0.1` CPU (pre-warm ~3 minutes before live demos).
+  - **Ephemeral Storage**: Render Free has no persistent disk; container sleep cycles, restarts, and redeploys reset MySQL data to the clean schema and clear `/app/uploads`.
 
-## Licensed catalog and Pinterest boundary
+## 13. Future Scope
 
-The catalog import accepts only metadata that you provide in `dataset/catalog.csv`. It requires direct HTTPS image URLs, source IDs, original-source URLs and licence metadata; it validates duplicate source IDs before import and upserts by `source_name + external_source_id`.
-
-No 10,000-image dataset is bundled. You must obtain and retain the rights needed to display every imported record. The importer does not verify legal rights or remote URL availability.
-
-Pinterest is outbound-only: a look can open a Pinterest search in a new tab. Vogue Lens does not scrape Pinterest, call Pinterest APIs, or persist Pinterest data.
-
-## API routes
-
-### Authentication
-- `POST /api/auth/register`
-- `POST /api/auth/login`
-
-### Discover / looks
-- `GET /api/looks?page=0&size=24`
-- `GET /api/looks?q=denim&style=Streetwear&season=Winter&page=0&size=24`
-- `GET /api/looks/featured`
-- `GET /api/looks/trending`
-- `GET /api/looks/editors-picks`
-- `GET /api/looks/{id}`
-- `GET /api/looks/{id}/similar`
-
-### User saves
-- `POST /api/looks/{id}/save`
-- `DELETE /api/looks/{id}/save`
-- `GET /api/looks/saved/mine`
-
-### Collections
-- `GET /api/collections`
-- `POST /api/collections`
-- `POST /api/collections/{collectionId}/looks/{lookId}`
-- `DELETE /api/collections/{collectionId}/looks/{lookId}`
-- `DELETE /api/collections/{collectionId}`
-
-### Profile
-- `GET /api/profile`
-- `PUT /api/profile/preferences`
-
-### Phase 1 visual catalogue
-- `GET /api/visual-assets?category=Tops&assetType=CURATED_ILLUSTRATION&page=0&size=24` (List registered visual assets with filters)
-- `GET /api/visual-assets/illustrations?category=Bottoms` (Curated vector garment illustrations)
-- `GET /api/visual-assets/categories` (Garment category and subcategory taxonomy)
-- `GET /api/visual-assets/{id}` (Single visual asset metadata)
-- `GET /api/visual-assets/search?q=summer%20dress&page=1` (Openverse proxy with caching and attribution)
-
-### Wardrobe and outfits
-- `GET`, `POST /api/wardrobe`
-- `DELETE /api/wardrobe/{id}`
-- `GET`, `POST /api/outfits`
-- `GET /api/outfits/{id}/items`
-- `DELETE /api/outfits/{id}`
-
-### Moodboards and inspiration
-- `GET`, `POST /api/moodboards`
-- `DELETE /api/moodboards/{id}`
-- `GET`, `POST /api/moodboards/{id}/assets`
-- `DELETE /api/moodboards/{boardId}/assets/{assetId}`
-
-### Personalisation and stylist
-- `GET /api/recommendations`
-- `POST /api/stylist/advice`
-- `POST /api/stylist/analyze-image` (requires backend OpenAI configuration)
-- `GET /api/version`
-
-### Trends
-- `GET /api/trends/summary`
-
-## Main database tables
-
-- `users`
-- `categories`
-- `styles`
-- `colors`
-- `looks`
-- `look_colors`
-- `saved_looks`
-- `collections`
-- `collection_looks`
-- `user_preferences`
-- `user_interactions`
-- `trend_snapshots`
-
-Catalog fields are added to `looks`: `thumbnail_url`, source/creator/licence attribution, and `external_source_id`.
-
-Power BI-friendly views:
-- `bi_look_engagement`
-- `bi_user_activity`
-
-## Production environment variables
-
-Never commit `.env`. At minimum change:
-
-- `MYSQL_PASSWORD`
-- `MYSQL_ROOT_PASSWORD`
-- `DB_PASSWORD`
-- `JWT_SECRET`
-- `ALLOWED_ORIGIN`
-- `API_BASE_URL`
-
-Use a long random JWT secret of at least 32 characters. In production, store secrets in the hosting provider's secret manager rather than in the frontend or Git repository.
+- Persistent volume or external object storage / managed database if moving from ephemeral free-tier demos to durable long-term hosting.
+- Automated JUnit / MockMvc integration test suite in `backend/src/test/`.
+- User accounts and multi-user authentication if expanding beyond personal wardrobe use.

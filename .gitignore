@@ -1,39 +1,28 @@
-# Secrets & Environment
+# Environment & Secrets
 .env
 .env.*
 !.env.example
 
-# Build Artifacts
+# Build & IDE Artifacts
 target/
-*.class
-*.jar
-*.war
-*.nar
-*.ear
-*.zip
-*.tar.gz
-*.rar
-
-# Logs
+backend/target/
 *.log
-hs_err_pid*
-replay_pid*
-
-# IDE & Editor files
+*.backup
 .idea/
 .vscode/
-.mtj.tmp/
-*.ctxt
-
-# Python & Node
-__pycache__/
-*.pyc
-node_modules/
-
-# Project Data & Scratch
-research-data/
-analytics/output/*.csv
-
-# OS metadata
 .DS_Store
 Thumbs.db
+
+# Local Uploaded Media & Database Backups
+uploads/
+backend/uploads/
+/vogue-lens-before-render.sql
+
+# Legacy Pre-Migration Snapshots & Bundles (Preserved Locally)
+*.bundle
+/backend/analytics/
+/backend/backend/
+/backend/database/
+/backend/dataset/
+/backend/frontend/
+/backend/HELP.md
