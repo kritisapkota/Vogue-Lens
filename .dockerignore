@@ -1,0 +1,26 @@
+.git
+.git/
+.env
+.env.*
+*.backup
+*.bundle
+*.log
+*.sql
+!database/init.sql
+bject*
+t *
+target/
+backend/target/
+backend/.mvn/
+backend/uploads/
+backend/analytics/
+backend/backend/
+backend/database/
+backend/dataset/
+backend/frontend/
+uploads/
+frontend/
+powerbi/
+vogue-lens/
+.idea/
+.vscode/

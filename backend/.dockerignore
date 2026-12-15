@@ -1,0 +1,11 @@
+target/
+.git/
+.mvn/wrapper/maven-wrapper.jar
+uploads/
+backend/
+frontend/
+database/
+dataset/
+*.log
+.env
+.env.*

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" fill="none" stroke="#242220" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="200" height="240" rx="12" fill="#FAF8F5" stroke="none"/>
+  <!-- Minimalist Sleeveless Crop Top -->
+  <path d="M68 62 L80 62 L78 94 Q100 102 122 94 L120 62 L132 62 L136 98 L130 152 L70 152 L64 98 Z" fill="#FAF5F0" stroke-width="2.5"/>
+  <!-- Square / Scoop Neckline -->
+  <path d="M80 62 Q100 84 120 62" stroke-width="2.2"/>
+  <!-- Side seams and cropped hem -->
+  <path d="M70 152 L130 152" stroke-width="2.5"/>
+  <!-- Subtle bust darts -->
+  <path d="M72 120 L84 124" stroke="#D4CBC0" stroke-width="1.8"/>
+  <path d="M128 120 L116 124" stroke="#D4CBC0" stroke-width="1.8"/>
+</svg>
