@@ -113,6 +113,9 @@ java \
   -XX:ReservedCodeCacheSize=32m \
   -XX:+UseSerialGC \
   -XX:TieredStopAtLevel=1 \
+  -Djava.net.preferIPv4Stack=true \
+  -Dserver.address=0.0.0.0 \
+  -Dserver.port="${PORT}" \
   -jar /app/app.jar &
 JAVA_PID=$!
 
