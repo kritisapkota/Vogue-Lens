@@ -13,12 +13,17 @@ COPY database/init.sql /tmp/init.sql
 
 # Build-time schema-only MySQL initialization (zero passwords or user credentials in image layers)
 RUN mkdir -p /var/lib/vogue_mysql /var/run/mysqld /app/uploads \
+    && chmod 750 /var/lib/vogue_mysql \
     && chown -R mysql:mysql /var/lib/vogue_mysql /var/run/mysqld \
     && mysqld --initialize-insecure --user=mysql --datadir=/var/lib/vogue_mysql \
+        --innodb-buffer-pool-size=32M --innodb-log-buffer-size=4M \
+        --innodb-redo-log-capacity=32M --skip-log-bin \
+        --performance-schema=OFF --host-cache-size=0 --mysqlx=0 \
     && mysqld --user=mysql --datadir=/var/lib/vogue_mysql --skip-networking \
         --socket=/var/run/mysqld/init.sock --pid-file=/var/run/mysqld/init.pid \
-        --innodb-buffer-pool-size=32M --performance-schema=OFF \
-        --host-cache-size=0 --mysqlx=0 --daemonize \
+        --innodb-buffer-pool-size=32M --innodb-log-buffer-size=4M \
+        --innodb-redo-log-capacity=32M --skip-log-bin \
+        --performance-schema=OFF --host-cache-size=0 --mysqlx=0 --daemonize \
     && for i in $(seq 1 30); do \
          if mysqladmin --socket=/var/run/mysqld/init.sock -uroot ping --silent >/dev/null 2>&1; then break; fi; \
          sleep 1; \

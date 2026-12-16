@@ -7,10 +7,10 @@ DB_PASS="${DB_PASSWORD:-}"
 ROOT_PASS="${MYSQL_ROOT_PASSWORD:-}"
 
 if [ -z "$DB_PASS" ]; then
-  DB_PASS="$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 24)"
+  DB_PASS="$(openssl rand -hex 16)"
 fi
 if [ -z "$ROOT_PASS" ]; then
-  ROOT_PASS="$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 24)"
+  ROOT_PASS="$(openssl rand -hex 16)"
 fi
 
 if ! printf '%s' "$DB_NAME" | grep -Eq '^[A-Za-z0-9_]+$'; then
@@ -23,38 +23,52 @@ escape_sql() {
 }
 
 mkdir -p /var/run/mysqld /app/uploads
-chown -R mysql:mysql /var/lib/vogue_mysql /var/run/mysqld
+find /var/lib/vogue_mysql /var/run/mysqld \! -user mysql -exec chown --no-dereference mysql:mysql '{}' +
 
-INIT_FILE="/var/run/mysqld/runtime-init.sql"
+INIT_DIR="/run/mysqld-init"
+install -d -m 0700 -o mysql -g mysql "$INIT_DIR"
+INIT_FILE="${INIT_DIR}/runtime-init.sql"
+
+ESC_USER="$(escape_sql "$DB_USER")"
+ESC_PASS="$(escape_sql "$DB_PASS")"
+ESC_ROOT="$(escape_sql "$ROOT_PASS")"
+
 umask 077
-cat > "$INIT_FILE" <<EOF
-CREATE USER IF NOT EXISTS '$(escape_sql "$DB_USER")'@'127.0.0.1' IDENTIFIED BY '$(escape_sql "$DB_PASS")';
-CREATE USER IF NOT EXISTS '$(escape_sql "$DB_USER")'@'localhost' IDENTIFIED BY '$(escape_sql "$DB_PASS")';
-GRANT ALL PRIVILEGES ON \`${DB_NAME}\`.* TO '$(escape_sql "$DB_USER")'@'127.0.0.1';
-GRANT ALL PRIVILEGES ON \`${DB_NAME}\`.* TO '$(escape_sql "$DB_USER")'@'localhost';
-ALTER USER 'root'@'localhost' IDENTIFIED BY '$(escape_sql "$ROOT_PASS")';
-FLUSH PRIVILEGES;
-EOF
+{
+  printf "CREATE USER IF NOT EXISTS '%s'@'127.0.0.1' IDENTIFIED BY '%s';\n" "$ESC_USER" "$ESC_PASS"
+  printf "CREATE USER IF NOT EXISTS '%s'@'localhost' IDENTIFIED BY '%s';\n" "$ESC_USER" "$ESC_PASS"
+  printf "GRANT ALL PRIVILEGES ON \`%s\`.* TO '%s'@'127.0.0.1';\n" "$DB_NAME" "$ESC_USER"
+  printf "GRANT ALL PRIVILEGES ON \`%s\`.* TO '%s'@'localhost';\n" "$DB_NAME" "$ESC_USER"
+  printf "ALTER USER 'root'@'localhost' IDENTIFIED BY '%s';\n" "$ESC_ROOT"
+  printf "FLUSH PRIVILEGES;\n"
+} > "$INIT_FILE"
 chown mysql:mysql "$INIT_FILE"
+chmod 0600 "$INIT_FILE"
+
+ulimit -n 4096 2>/dev/null || ulimit -Sn 4096 2>/dev/null || true
 
 mysqld \
   --user=mysql \
   --datadir=/var/lib/vogue_mysql \
   --socket=/var/run/mysqld/mysqld.sock \
+  --pid-file=/var/lib/vogue_mysql/mysqld.pid \
   --bind-address=127.0.0.1 \
   --port=3306 \
   --init-file="$INIT_FILE" \
+  --open-files-limit=4096 \
   --innodb-buffer-pool-size=32M \
   --innodb-log-buffer-size=4M \
   --innodb-redo-log-capacity=32M \
+  --skip-log-bin \
   --performance-schema=OFF \
   --max-connections=20 \
   --table-open-cache=64 \
   --host-cache-size=0 \
-  --mysqlx=0 &
+  --mysqlx=0 \
+  --log-error-verbosity=2 &
 MYSQL_PID=$!
 
-echo "[entrypoint] Waiting for MySQL readiness..."
+echo "[entrypoint] Waiting for MySQL readiness (PID ${MYSQL_PID})..."
 READY=0
 for i in $(seq 1 90); do
   if MYSQL_PWD="$DB_PASS" mysqladmin ping -h 127.0.0.1 -P 3306 -u"$DB_USER" --silent >/dev/null 2>&1; then
@@ -63,17 +77,25 @@ for i in $(seq 1 90); do
     break
   fi
   if ! kill -0 "$MYSQL_PID" 2>/dev/null; then
-    echo "[entrypoint] MySQL exited prematurely during startup" >&2
-    rm -f "$INIT_FILE"
-    exit 1
+    MYSQL_EXIT=0
+    wait "$MYSQL_PID" || MYSQL_EXIT=$?
+    echo "[entrypoint] MySQL exited prematurely during startup (exit code: ${MYSQL_EXIT})" >&2
+    rm -rf "$INIT_DIR"
+    if [ "$MYSQL_EXIT" -eq 0 ]; then
+      exit 1
+    fi
+    exit "$MYSQL_EXIT"
   fi
   sleep 1
 done
 
-rm -f "$INIT_FILE"
+rm -rf "$INIT_DIR"
 if [ "$READY" -ne 1 ]; then
-  echo "[entrypoint] Timed out waiting for MySQL" >&2
+  echo "[entrypoint] Timed out waiting for MySQL after 90s" >&2
   kill -TERM "$MYSQL_PID" 2>/dev/null || true
+  MYSQL_EXIT=0
+  wait "$MYSQL_PID" 2>/dev/null || MYSQL_EXIT=$?
+  echo "[entrypoint] Terminated unresponsive MySQL (exit code: ${MYSQL_EXIT})" >&2
   exit 1
 fi
 
@@ -91,6 +113,9 @@ java \
   -XX:ReservedCodeCacheSize=32m \
   -XX:+UseSerialGC \
   -XX:TieredStopAtLevel=1 \
+  -Djava.net.preferIPv4Stack=true \
+  -Dserver.address=0.0.0.0 \
+  -Dserver.port="${PORT}" \
   -jar /app/app.jar &
 JAVA_PID=$!
 
