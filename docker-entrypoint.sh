@@ -71,7 +71,7 @@ MYSQL_PID=$!
 echo "[entrypoint] Waiting for MySQL readiness (PID ${MYSQL_PID})..."
 READY=0
 for i in $(seq 1 90); do
-  if MYSQL_PWD="$DB_PASS" mysqladmin ping -h 127.0.0.1 -P 3306 -u"$DB_USER" --silent >/dev/null 2>&1; then
+  if [ -S /var/run/mysqld/mysqld.sock ] && MYSQL_PWD="$DB_PASS" timeout -k 1 2 mysqladmin --protocol=SOCKET --socket=/var/run/mysqld/mysqld.sock --connect-timeout=2 -u"$DB_USER" ping --silent >/dev/null 2>&1; then
     echo "[entrypoint] MySQL ready in ${i}s"
     READY=1
     break
@@ -106,6 +106,7 @@ export DB_MAX_POOL_SIZE="${DB_MAX_POOL_SIZE:-3}"
 export UPLOAD_DIR="${UPLOAD_DIR:-/app/uploads}"
 export PORT="${PORT:-8080}"
 
+echo "[entrypoint] Starting Spring Boot on 0.0.0.0:${PORT}..."
 java \
   -Xms48m \
   -Xmx144m \
